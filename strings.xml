@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">My Assistant</string>
+    <string name="hello_fmt">नमस्ते, मैं %1$s हूँ\nHi, I\'m %1$s</string>
+    <string name="hint_name">Naam / Name (comma se alag: Jarvis, जार्विस)</string>
+    <string name="name_tip">Tip: apna naam English me aur apni language ki script me, dono likho, comma se alag. Jaise: Jarvis, जार्विस</string>
+    <string name="save">Save</string>
+    <string name="saved">Saved ✓</string>
+    <string name="name_empty">Naam khali nahi ho sakta / Name cannot be empty</string>
+    <string name="language_label">Language / भाषा</string>
+    <string name="mic">🎤  बोलिए / Speak</string>
+    <string name="listening">सुन रहा हूँ… / Listening…</string>
+    <string name="heard_fmt">You said: %1$s</string>
+    <string name="tts_missing">इस भाषा की आवाज़ फोन में नहीं है। Settings → Text-to-speech में इंस्टॉल करें / Voice for this language is not installed. Install it in Settings → Text-to-speech.</string>
+    <string name="no_recognition">Speech recognition is not available on this phone</string>
+    <string name="hands_on">🎧  Hands-free ON (band karne ke liye dabao)</string>
+    <string name="hands_off">🎧  Hands-free OFF (chalu karne ke liye dabao)</string>
+    <string name="hands_started">Hands-free ON. Bolo: \"%1$s\" aur phir command</string>
+    <string name="overlay_hint">Agli screen me \"My Assistant\" ke liye \"Display over other apps\" ON karo, taaki hands-free me ऐप खुल सकें / Turn on \"Display over other apps\" so the assistant can open apps while listening</string>
+    <string name="overlay_missing">Overlay permission nahi mili: background me ऐप kholna aur call lagana shayad kaam na kare</string>
+    <string name="channel_name">Hands-free listening</string>
+    <string name="notif_title">My Assistant sun raha hai</string>
+    <string name="notif_text">Bolo \"%1$s\" aur phir apna command</string>
+    <string name="notif_stop">Stop</string>
+    <string name="examples">Try (naam ke saath ya bina): \"Jarvis, call Mom\" ·\"set alarm 6:30 am\" · \"open YouTube\" · \"what time is it\" · \"मम्मी को कॉल करो\" · \"सुबह 6 बजे का अलार्म लगाओ\" · \"यूट्यूब खोलो\"</string>
+</resources>
