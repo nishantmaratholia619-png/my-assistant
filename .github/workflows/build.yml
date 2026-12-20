@@ -11,6 +11,34 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Apply update.zip (if present)
+        run: |
+          if [ -f update.zip ]; then
+            unzip -o update.zip
+            echo "Applied update.zip"
+          else
+            echo "No update.zip found, building the code in the repository"
+          fi
+
+      - name: Make app icons from logo.png
+        run: |
+          if [ ! -f logo.png ]; then
+            echo "logo.png not found in the repository root. Upload your logo as logo.png." >&2
+            exit 1
+          fi
+          command -v convert >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick)
+          RES=app/src/main/res
+          for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            name=${d%%:*}
+            size=${d##*:}
+            mkdir -p $RES/mipmap-$name
+            convert logo.png -resize ${size}x${size} $RES/mipmap-$name/ic_launcher.png
+            convert logo.png -resize ${size}x${size} \( -size ${size}x${size} xc:none -fill white -draw "circle $((size/2)),$((size/2)) $((size/2)),0" \) -compose DstIn -composite $RES/mipmap-$name/ic_launcher_round.png
+          done
+          mkdir -p $RES/drawable-nodpi
+          convert logo.png -resize 432x432 $RES/drawable-nodpi/ic_launcher_foreground.png
+          convert logo.png -resize 512x512 $RES/drawable-nodpi/logo.png
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
